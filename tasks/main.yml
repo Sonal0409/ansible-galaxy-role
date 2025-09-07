@@ -1,0 +1,15 @@
+---
+# tasks file for apache
+
+  - name: apt update repo
+    command: apt update
+    notify: Command Execution
+  - name: Install apache2
+    package: name={{pkg_name}} state={{pkg_state}}
+  - name: Start apache2 service
+    service: name={{pkg_name}} state=started
+  - name: copy html file on apache2 server
+    copy: src=index.html dest={{ dest_name }}
+    notify: Restart apache2 service
+
+
